@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#7c2d12"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <polygon points="480,0 800,0 800,500 320,500" fill="#f97316" opacity="0.16"/>
+  <g stroke="#fed7aa" stroke-width="3" opacity="0.3" stroke-linecap="round">
+    <line x1="90" y1="120" x2="290" y2="120"/>
+    <line x1="120" y1="160" x2="250" y2="160"/>
+    <line x1="560" y1="360" x2="730" y2="360"/>
+    <line x1="590" y1="400" x2="700" y2="400"/>
+  </g>
+  <g fill="#fff7ed" transform="translate(400,240)">
+    <path d="M25 -105 L-55 10 L5 10 L-25 105 L60 -15 L-5 -15 Z"/>
+  </g>
+  <text x="48" y="446" fill="#ffedd5" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="3">KELAS INTENSITAS TINGGI</text>
+</svg>

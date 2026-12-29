@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171717"/>
+      <stop offset="55%" stop-color="#3f3f46"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <g fill="#22c55e" opacity="0.16">
+    <rect x="520" y="70" width="90" height="90" rx="18"/>
+    <rect x="630" y="180" width="110" height="110" rx="22"/>
+    <rect x="80" y="300" width="120" height="120" rx="24"/>
+  </g>
+  <g fill="none" stroke="#dcfce7" stroke-width="11" stroke-linecap="round" transform="translate(400,235)">
+    <line x1="-110" y1="0" x2="110" y2="0"/>
+    <rect x="-92" y="-58" width="26" height="116" rx="6" fill="#dcfce7"/>
+    <rect x="66" y="-58" width="26" height="116" rx="6" fill="#dcfce7"/>
+    <path d="M-126 -30 L-126 30 M126 -30 L126 30"/>
+  </g>
+  <text x="48" y="446" fill="#dcfce7" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="3">STRENGTH COACHING</text>
+</svg>

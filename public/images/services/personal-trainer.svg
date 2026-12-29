@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="60%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="400" cy="230" r="175" fill="#14b8a6" opacity="0.12"/>
+  <rect x="60" y="60" width="680" height="380" rx="28" fill="none" stroke="#5eead4" stroke-width="1.5" opacity="0.22"/>
+  <g fill="#f0fdfa" transform="translate(400,235)">
+    <rect x="-112" y="-12" width="224" height="24" rx="12"/>
+    <rect x="-126" y="-56" width="32" height="112" rx="10"/>
+    <rect x="-152" y="-36" width="20" height="72" rx="8"/>
+    <rect x="94" y="-56" width="32" height="112" rx="10"/>
+    <rect x="132" y="-36" width="20" height="72" rx="8"/>
+  </g>
+  <text x="48" y="446" fill="#ccfbf1" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="3">PERSONAL TRAINER</text>
+</svg>

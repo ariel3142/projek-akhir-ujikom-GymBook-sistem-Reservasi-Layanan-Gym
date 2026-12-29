@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="55%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="650" cy="110" r="190" fill="#34d399" opacity="0.16"/>
+  <circle cx="140" cy="430" r="160" fill="#022c22" opacity="0.28"/>
+  <g stroke="#a7f3d0" stroke-width="2" fill="none" opacity="0.35">
+    <circle cx="400" cy="250" r="120"/>
+    <circle cx="400" cy="250" r="165"/>
+    <path d="M220 340 Q400 110 580 340"/>
+  </g>
+  <g fill="#ecfdf5" transform="translate(400,235)">
+    <circle cx="0" cy="-70" r="22"/>
+    <path d="M-8 -42 C-35 -18 -58 2 -78 24 C-64 34 -42 18 -14 -4 L-12 22 L-66 56 L-18 68 L0 44 L18 68 L66 56 L12 22 L14 -4 C42 18 64 34 78 24 C58 2 35 -18 8 -42 Z"/>
+  </g>
+  <text x="48" y="446" fill="#d1fae5" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="3">KELAS OLAHRAGA</text>
+</svg>

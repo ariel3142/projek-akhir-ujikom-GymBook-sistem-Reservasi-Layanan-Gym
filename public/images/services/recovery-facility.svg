@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="55%" stop-color="#0369a1"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="200" cy="140" r="150" fill="#38bdf8" opacity="0.16"/>
+  <circle cx="640" cy="360" r="170" fill="#082f49" opacity="0.24"/>
+  <g fill="none" stroke="#e0f2fe" stroke-width="10" stroke-linecap="round" transform="translate(400,240)">
+    <path d="M-130 -25 Q-85 -65 -40 -25 T50 -25 T140 -25"/>
+    <path d="M-130 15 Q-85 -25 -40 15 T50 15 T140 15"/>
+    <path d="M-130 55 Q-85 15 -40 55 T50 55 T140 55"/>
+  </g>
+  <text x="48" y="446" fill="#e0f2fe" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="3">FASILITAS PEMULIHAN</text>
+</svg>

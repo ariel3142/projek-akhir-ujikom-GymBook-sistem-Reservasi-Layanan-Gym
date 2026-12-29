@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="55%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="670" cy="400" r="200" fill="#818cf8" opacity="0.18"/>
+  <circle cx="150" cy="80" r="140" fill="#3730a3" opacity="0.3"/>
+  <g fill="none" stroke="#c7d2fe" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" transform="translate(400,240)">
+    <circle cx="-68" cy="44" r="46"/>
+    <circle cx="68" cy="44" r="46"/>
+    <path d="M-68 44 L-12 -22 L54 -22 L68 44"/>
+    <path d="M-12 -22 L10 44 L-68 44"/>
+    <line x1="42" y1="-44" x2="72" y2="-44"/>
+    <line x1="-26" y1="-42" x2="2" y2="-42"/>
+  </g>
+  <text x="48" y="446" fill="#e0e7ff" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="3">KARDIO &amp; SPINNING</text>
+</svg>

@@ -7,8 +7,8 @@
     <title>@yield('title', 'Admin Panel — GymBook')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/gymbook.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     @stack('styles')
 </head>
 <body>
@@ -71,13 +71,13 @@
             <div class="sidebar-footer">
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="btn btn-outline-light btn-block btn-sm">
+                    <button type="submit" class="btn btn-outline btn-block btn-sm">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
                             <polyline points="16 17 21 12 16 7"/>
                             <line x1="21" y1="12" x2="9" y2="12"/>
                         </svg>
-                        <span>Logout</span>
+                        <span>Keluar</span>
                     </button>
                 </form>
             </div>
@@ -86,12 +86,14 @@
         <div class="admin-main">
             <header class="admin-topbar">
                 <div>
-                    <strong style="font-size:16px;">@yield('page_title', 'Dashboard Admin')</strong>
+                    <strong class="font-serif">@yield('page_title', 'Dashboard Admin')</strong>
                 </div>
                 <div style="display:flex; align-items:center; gap:12px;">
-                    <span class="user-pill">
-                        <span class="user-avatar" style="background:var(--primary-dark);">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
-                        <span>{{ auth()->user()->name }}</span>
+                    <span style="display:inline-flex; align-items:center; gap:8px; padding:6px 12px; background:rgba(244,234,213,0.15); border:1px solid rgba(244,234,213,0.3); border-radius:12px;">
+                        <span style="width:26px;height:26px;border-radius:50%;background:#a7d2a3;color:#162e24;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;">
+                            {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                        </span>
+                        <span style="font-size:13px; font-weight:600; color:var(--ink-forest);">{{ auth()->user()->name }}</span>
                     </span>
                 </div>
             </header>
@@ -107,10 +109,10 @@
         document.addEventListener('DOMContentLoaded', function () {
             const showAdminAlert = (type, title, text) => {
                 const cfg = {
-                    success: { icon: 'success', confirmButtonColor: '#10b981', title: 'Berhasil' },
-                    error: { icon: 'error', confirmButtonColor: '#dc2626', title: 'Gagal' },
-                    warning: { icon: 'warning', confirmButtonColor: '#d97706', title: 'Perhatian' }
-                }[type] || { icon: 'info', confirmButtonColor: '#2563eb', title: 'Informasi' };
+                    success: { icon: 'success', confirmButtonColor: '#1E3B2F', title: 'Berhasil' },
+                    error: { icon: 'error', confirmButtonColor: '#7A2323', title: 'Gagal' },
+                    warning: { icon: 'warning', confirmButtonColor: '#6B4F1D', title: 'Perhatian' }
+                }[type] || { icon: 'info', confirmButtonColor: '#2F5A47', title: 'Informasi' };
 
                 Swal.fire({
                     icon: cfg.icon,
@@ -120,7 +122,7 @@
                     confirmButtonText: 'OK',
                     background: '#ffffff',
                     color: '#0f172a',
-                    backdrop: `rgba(15, 23, 42, 0.55)`,
+                    backdrop: `rgba(30, 59, 47, 0.55)`,
                     allowOutsideClick: false
                 });
             };
@@ -133,7 +135,6 @@
                 else if (errorMessage) showAdminAlert('error', 'Gagal', errorMessage);
             }
 
-            // Konfirmasi hapus data menggunakan SweetAlert2.
             document.querySelectorAll('.js-confirm-delete').forEach(function (form) {
                 form.addEventListener('submit', function (event) {
                     event.preventDefault();
@@ -149,11 +150,11 @@
                         html: 'Anda yakin ingin menghapus <strong>"' + itemName + '"</strong>? Data reservasi terkait juga akan ikut terhapus.',
                         icon: 'warning',
                         showCancelButton: true,
-                        confirmButtonColor: '#dc2626',
+                        confirmButtonColor: '#7A2323',
                         cancelButtonColor: '#64748b',
                         confirmButtonText: 'Ya, Hapus',
                         cancelButtonText: 'Batal',
-                        backdrop: `rgba(15, 23, 42, 0.55)`
+                        backdrop: `rgba(30, 59, 47, 0.55)`
                     }).then(function (result) {
                         if (result.isConfirmed) {
                             form.submit();

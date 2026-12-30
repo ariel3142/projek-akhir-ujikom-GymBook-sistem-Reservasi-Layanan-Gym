@@ -7,12 +7,12 @@
     <title>@yield('title', 'GymBook — Sistem Reservasi Layanan Gym')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/gymbook.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     @stack('styles')
 </head>
 <body>
-    <header class="navbar" id="siteNavbar">
+    <header class="navbar-public" id="siteNavbar" aria-label="Navigasi utama">
         <div class="container navbar-inner">
             <a href="{{ route('home') }}" class="brand">
                 <span class="brand-mark" aria-hidden="true">
@@ -46,8 +46,7 @@
             <div class="nav-actions">
                 @auth
                     <span class="user-pill">
-                        <span class="user-avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
-                        <span>{{ auth()->user()->name }}</span>
+                        <span style="font-size:13px; font-weight:600; color:var(--ink-forest);">{{ auth()->user()->name }}</span>
                     </span>
                     <form method="POST" action="{{ route('logout') }}" class="mb-0">
                         @csrf

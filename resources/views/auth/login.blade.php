@@ -6,7 +6,7 @@
 <div class="container auth-wrapper">
     <div class="auth-card">
         <h1 style="font-size:26px; font-weight:800;">Masuk ke GymBook</h1>
-        <p class="text-muted mt-1 text-sm">Gunakan akun Member atau Administrator Anda untuk melanjutkan.</p>
+        <p class="text-muted mt-1 text-sm">Silahkan masuk ke akun Anda untuk melanjutkan.</p>
 
         <form method="POST" action="{{ route('login.post') }}" class="mt-4">
             @csrf

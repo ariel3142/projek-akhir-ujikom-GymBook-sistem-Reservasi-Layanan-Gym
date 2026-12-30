@@ -7,22 +7,11 @@
 <div class="grid-4">
     <div class="stat-card">
         <div>
-            <div class="stat-label">Total Layanan Gym</div>
-            <div class="stat-value">{{ $metrics['total_services'] }}</div>
-            <div class="stat-sub">{{ $metrics['active_services'] }} layanan aktif</div>
+            <div class="stat-label">Total Reservasi Hari Ini</div>
+            <div class="stat-value tabular-nums">{{ $metrics['total_today'] }}</div>
+            <div class="stat-sub">{{ $metrics['confirmed_today'] }} terkonfirmasi</div>
         </div>
-        <div class="stat-icon dark">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M4 9v6M20 9v6M6.5 12h11"/></svg>
-        </div>
-    </div>
-
-    <div class="stat-card">
-        <div>
-            <div class="stat-label">Total Reservasi</div>
-            <div class="stat-value">{{ $metrics['total_reservations'] }}</div>
-            <div class="stat-sub">{{ $metrics['confirmed_reservations'] }} terkonfirmasi</div>
-        </div>
-        <div class="stat-icon blue">
+        <div class="stat-icon green">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         </div>
     </div>
@@ -30,7 +19,7 @@
     <div class="stat-card">
         <div>
             <div class="stat-label">Menunggu Konfirmasi</div>
-            <div class="stat-value">{{ $metrics['pending_reservations'] }}</div>
+            <div class="stat-value tabular-nums">{{ $metrics['pending_reservations'] }}</div>
             <div class="stat-sub">Perlu tindakan Admin</div>
         </div>
         <div class="stat-icon amber">
@@ -40,11 +29,22 @@
 
     <div class="stat-card">
         <div>
-            <div class="stat-label">Total Pendapatan</div>
-            <div class="stat-value" style="font-size:21px;">Rp {{ number_format($metrics['total_revenue'], 0, ',', '.') }}</div>
+            <div class="stat-label">Layanan Aktif</div>
+            <div class="stat-value tabular-nums">{{ $metrics['active_services'] }}</div>
+            <div class="stat-sub">{{ $metrics['total_services'] }} layanan terdaftar</div>
+        </div>
+        <div class="stat-icon blue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M4 9v6M20 9v6M6.5 12h11"/></svg>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div>
+            <div class="stat-label">Estimasi Pendapatan</div>
+            <div class="stat-value tabular-nums">Rp {{ number_format($metrics['total_revenue'], 0, ',', '.') }}</div>
             <div class="stat-sub">Dari reservasi terkonfirmasi</div>
         </div>
-        <div class="stat-icon green">
+        <div class="stat-icon dark">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
         </div>
     </div>
@@ -54,7 +54,7 @@
     <div class="card-body" style="padding-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
         <div>
             <h2 style="font-size:18px;">Daftar Reservasi Member</h2>
-            <p class="text-sm text-muted mt-1">Kelola status reservasi masuk menjadi Dikonfirmasi atau Dibatalkan.</p>
+            <p class="text-muted text-sm mt-1">Kelola status reservasi masuk menjadi Dikonfirmasi atau Dibatalkan.</p>
         </div>
         <div class="chip-group">
             <a href="{{ route('admin.dashboard') }}" class="chip {{ $statusFilter === '' ? 'active' : '' }}">Semua</a>
@@ -67,6 +67,9 @@
 
     @if($recentReservations->isEmpty())
         <div class="empty-state">
+            <div class="empty-state-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
             <h3>Belum ada data reservasi</h3>
             <p>Reservasi dari member akan muncul di sini.</p>
         </div>
@@ -88,7 +91,7 @@
                     @foreach($recentReservations as $reservation)
                         <tr>
                             <td>
-                                <span class="font-bold">{{ $reservation->booking_code }}</span>
+                                <span class="font-semibold">{{ $reservation->booking_code }}</span>
                                 <div class="text-xs text-muted">{{ $reservation->created_at->format('d/m/Y H:i') }}</div>
                             </td>
                             <td>
@@ -103,7 +106,7 @@
                                 <div>{{ $reservation->reservation_date->translatedFormat('d M Y') }}</div>
                                 <div class="text-xs text-muted">{{ $reservation->formattedTime() }} WIB</div>
                             </td>
-                            <td class="font-semibold">{{ $reservation->formattedTotalPrice() }}</td>
+                            <td class="font-semibold tabular-nums">{{ $reservation->formattedTotalPrice() }}</td>
                             <td>
                                 <span class="badge badge-{{ $reservation->status }}">{{ $reservation->statusLabel() }}</span>
                             </td>
@@ -114,7 +117,7 @@
                                             @csrf
                                             @method('PATCH')
                                             <input type="hidden" name="status" value="confirmed">
-                                            <button type="submit" class="btn btn-success-soft btn-sm">Konfirmasi</button>
+                                            <button type="submit" class="btn btn-ghost btn-sm" style="border:1px solid var(--status-ok); color:var(--status-ok);">Konfirmasi</button>
                                         </form>
                                     @endif
 
@@ -123,7 +126,7 @@
                                             @csrf
                                             @method('PATCH')
                                             <input type="hidden" name="status" value="cancelled">
-                                            <button type="submit" class="btn btn-danger btn-sm">Batalkan</button>
+                                            <button type="submit" class="btn btn-ghost btn-sm" style="border:1px solid var(--status-danger); color:var(--status-danger);">Batalkan</button>
                                         </form>
                                     @endif
 

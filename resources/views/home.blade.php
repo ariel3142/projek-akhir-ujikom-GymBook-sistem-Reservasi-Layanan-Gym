@@ -1,67 +1,65 @@
-@extends('layouts.app')
+@extends('layouts.public')
 
-@section('title', 'GymBook — Reservasi Kelas, Personal Trainer & Fasilitas Gym')
+@section('title', 'GymBook — Jadwal & Reservasi Layanan Gym')
 
 @section('content')
 <section class="hero">
     <div class="container hero-grid">
         <div>
-            <span class="badge badge-dark">Sistem Reservasi Layanan Gym</span>
-            <h1>Latihan Lebih Terjadwal, <span class="highlight">Tanpa Antre</span> di GymBook.</h1>
+            <span class="hero-eyebrow">Semarang · Open Session</span>
+            <h1>Latihan Terjadwal, <br>Tanpa Antre.</h1>
             <p class="hero-lead">
-                Pesan kelas olahraga favorit, jadwalkan sesi eksklusif bersama personal trainer bersertifikat, atau akses fasilitas pemulihan otot hanya dalam beberapa klik.
+                Pilih sesi latihan yang sesuai target Anda — kelas olahraga, personal trainer, atau fasilitas pemulihan. Kuota dihitung secara real-time sehingga tempat Anda terjamin sebelum check-in.
             </p>
             <div class="hero-cta">
-                <a href="{{ route('services.index') }}" class="btn btn-primary btn-lg">Jelajahi Layanan</a>
+                <a href="{{ route('services.index') }}" class="btn btn-forest btn-lg">Lihat Semua Layanan</a>
                 @guest
-                    <a href="{{ route('register') }}" class="btn btn-outline-light btn-lg">Daftar Member Gratis</a>
+                    <a href="{{ route('register') }}" class="btn btn-outline btn-lg">Daftar Sekarang</a>
                 @else
-                    <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('reservations.index') }}" class="btn btn-outline-light btn-lg">
-                        {{ auth()->user()->isAdmin() ? 'Buka Dashboard Admin' : 'Lihat Reservasi Saya' }}
-                    </a>
+                    <a href="{{ route('reservations.index') }}" class="btn btn-outline btn-lg">Lihat Reservasi Saya</a>
                 @endguest
-            </div>
-
-            <div class="hero-stats">
-                <div>
-                    <div class="hero-stat-value">{{ $stats['services'] }}+</div>
-                    <div class="hero-stat-label">Layanan Aktif</div>
-                </div>
-                <div>
-                    <div class="hero-stat-value">{{ $stats['members'] }}+</div>
-                    <div class="hero-stat-label">Member Terdaftar</div>
-                </div>
-                <div>
-                    <div class="hero-stat-value">{{ $stats['reservations'] }}+</div>
-                    <div class="hero-stat-label">Sesi Terjadwal</div>
-                </div>
             </div>
         </div>
 
-        <aside class="hero-card">
-            <h3>Cara Mudah Reservasi</h3>
-            <div class="hero-step">
-                <div class="hero-step-num">1</div>
-                <div>
-                    <div class="hero-step-title">Pilih Layanan Gym</div>
-                    <div class="hero-step-desc">Bandingkan jadwal, durasi, instruktur, dan harga transparan.</div>
+        <div class="hero-media">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Instruktur guiding member di studio gym">
+            <div class="hero-caption">Sesi personal training di GymBook — instruktur bersertifikat memantau setiap gerakan.</div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="padding-top:24px;">
+    <div class="container">
+        <div class="ops-list">
+            <div class="ops-item">
+                <div class="ops-num">01</div>
+                <div class="ops-body">
+                    <strong>Jam Buka</strong>
+                    <span>Senin–Jumat 06.00–22.00 WIB · Sabtu–Minggu 07.00–20.00 WIB</span>
                 </div>
             </div>
-            <div class="hero-step">
-                <div class="hero-step-num">2</div>
-                <div>
-                    <div class="hero-step-title">Tentukan Tanggal &amp; Jam</div>
-                    <div class="hero-step-desc">Kuota sesi dihitung otomatis untuk mencegah bentrok jadwal.</div>
+            <div class="ops-item">
+                <div class="ops-num">02</div>
+                <div class="ops-body">
+                    <strong>Kapasitas Sesi</strong>
+                    <span>Dibatasi agar instruktur bisa memandu setiap peserta maksimal</span>
                 </div>
             </div>
-            <div class="hero-step">
-                <div class="hero-step-num">3</div>
-                <div>
-                    <div class="hero-step-title">Unduh Bukti Reservasi PDF</div>
-                    <div class="hero-step-desc">Tunjukkan e-ticket berkode booking unik saat tiba di studio.</div>
+            <div class="ops-item">
+                <div class="ops-num">03</div>
+                <div class="ops-body">
+                    <strong>Pembatalan</strong>
+                    <span>Batalkan minimal 6 jam sebelum jadwal dimulai tanpa biaya</span>
                 </div>
             </div>
-        </aside>
+            <div class="ops-item">
+                <div class="ops-num">04</div>
+                <div class="ops-body">
+                    <strong>Bukti Reservasi</strong>
+                    <span>PDF instan tersedia setelah konfirmasi reservasi berhasil</span>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -69,65 +67,18 @@
     <div class="container">
         <div class="section-header">
             <div>
-                <span class="section-eyebrow">Keunggulan Kami</span>
-                <h2 class="section-title">Mengapa Berlatih Bersama GymBook?</h2>
-            </div>
-        </div>
-
-        <div class="grid-3">
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="4" width="18" height="18" rx="2"/>
-                        <line x1="16" y1="2" x2="16" y2="6"/>
-                        <line x1="8" y1="2" x2="8" y2="6"/>
-                        <line x1="3" y1="10" x2="21" y2="10"/>
-                    </svg>
-                </div>
-                <h3>Penjadwalan Real-Time</h3>
-                <p>Sisa kuota tiap sesi otomatis diperbarui sehingga Anda dapat memastikan tempat tersedia sebelum datang.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                        <circle cx="9" cy="7" r="4"/>
-                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                    </svg>
-                </div>
-                <h3>Instruktur Bersertifikat</h3>
-                <p>Didampingi pelatih profesional yang berpengalaman di bidang yoga, HIIT, kekuatan otot, dan pemulihan.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                        <polyline points="14 2 14 8 20 8"/>
-                        <line x1="8" y1="13" x2="16" y2="13"/>
-                        <line x1="8" y1="17" x2="13" y2="17"/>
-                    </svg>
-                </div>
-                <h3>Bukti Reservasi PDF Instan</h3>
-                <p>Setiap pemesanan dilengkapi kode booking unik dan bukti digital berformat PDF yang siap diunduh kapan saja.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="section" style="padding-top:16px;">
-    <div class="container">
-        <div class="section-header">
-            <div>
                 <span class="section-eyebrow">Layanan Unggulan</span>
-                <h2 class="section-title">Pilihan Kelas &amp; Fasilitas Populer</h2>
+                <h2 class="section-title">Pilihan Sesi Populer Minggu Ini</h2>
             </div>
-            <a href="{{ route('services.index') }}" class="btn btn-outline">Lihat Semua Layanan &rarr;</a>
+            <a href="{{ route('services.index') }}" class="btn btn-outline btn-sm">Lihat Semua Layanan &rarr;</a>
         </div>
 
         @if($featuredServices->isEmpty())
-            <div class="card empty-state">
-                <h3>Belum ada layanan yang tersedia</h3>
+            <div class="empty-state">
+                <div class="empty-state-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <h3>Belum ada layanan tersedia</h3>
                 <p>Silakan tambahkan layanan gym melalui Dashboard Admin.</p>
             </div>
         @else
@@ -137,8 +88,10 @@
                         <div class="service-media">
                             @if($service->imageUrl())
                                 <img src="{{ $service->imageUrl() }}" alt="{{ $service->name }}">
+                            @else
+                                <div style="width:100%;height:100%;background:#2E4A3B;display:flex;align-items:center;justify-content:center;color:rgba(244,234,213,0.4);font-size:12px;">Foto tidak tersedia</div>
                             @endif
-                            <span class="badge badge-{{ $service->category }} media-badge">{{ $service->categoryLabel() }}</span>
+                            <span class="badge badge-{{ $service->category }}">{{ $service->categoryLabel() }}</span>
                         </div>
                         <div class="service-content">
                             <h3 class="service-title">{{ $service->name }}</h3>
@@ -149,11 +102,7 @@
                                 </span>
                                 <span>
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
-                                    {{ $service->duration_minutes }} mnt
-                                </span>
-                                <span>
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-                                    Kuota {{ $service->capacity }}
+                                    {{ $service->duration_minutes }} menit
                                 </span>
                             </div>
                             <p class="service-desc">{{ $service->description }}</p>
@@ -162,13 +111,35 @@
                                     {{ $service->formattedPrice() }}
                                     <small>per peserta / sesi</small>
                                 </div>
-                                <a href="{{ route('services.show', $service) }}" class="btn btn-primary btn-sm">Detail &amp; Pesan</a>
+                                <a href="{{ route('services.show', $service) }}" class="btn btn-forest btn-sm">Detail &amp; Pesan</a>
                             </div>
                         </div>
                     </article>
                 @endforeach
             </div>
         @endif
+    </div>
+</section>
+
+<section class="section" style="padding-top:32px;">
+    <div class="container">
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-num">01</div>
+                <h3 class="step-title">Pilih Sesi</h3>
+                <p class="step-desc">Lihat katalog layanan, pilih instruktur, tanggal, dan jam yang tersedia.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">02</div>
+                <h3 class="step-title">Konfirmasi Slot</h3>
+                <p class="step-desc">Isi jumlah peserta dan catatan, lalu konfirmasi reservasi Anda.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">03</div>
+                <h3 class="step-title">Check-in di Lokasi</h3>
+                <p class="step-desc">Tunjukkan bukti reservasi PDF kepada resepsionis saat tiba di gym.</p>
+            </div>
+        </div>
     </div>
 </section>
 @endsection

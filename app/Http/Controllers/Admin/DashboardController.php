@@ -30,6 +30,8 @@ class DashboardController extends Controller
             'active_services' => GymService::active()->count(),
             'total_members' => User::where('role', User::ROLE_USER)->count(),
             'total_reservations' => Reservation::count(),
+            'total_today' => Reservation::whereDate('created_at', today())->count(),
+            'confirmed_today' => Reservation::where('status', Reservation::STATUS_CONFIRMED)->whereDate('created_at', today())->count(),
             'pending_reservations' => Reservation::where('status', Reservation::STATUS_PENDING)->count(),
             'confirmed_reservations' => Reservation::where('status', Reservation::STATUS_CONFIRMED)->count(),
             'total_revenue' => (int) Reservation::where('status', Reservation::STATUS_CONFIRMED)->sum('total_price'),
